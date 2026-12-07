@@ -904,6 +904,7 @@ footer :focus-visible {
     transform: none !important;
   }
 
+
   html {
     scroll-behavior: auto;
   }

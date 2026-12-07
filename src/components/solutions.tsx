@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 
 import { Container } from "@/components/container";
 import { Reveal } from "@/components/reveal";

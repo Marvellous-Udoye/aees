@@ -82,7 +82,7 @@ export function SubscribeCta() {
                 required
                 autoComplete="email"
                 placeholder="Enter your email address"
-                className="h-12 w-full flex-1 rounded-full bg-white px-5 text-[15px] font-normal text-[#111111] outline-none placeholder:text-[#111111]/50 sm:h-11 sm:bg-transparent sm:px-4"
+                className="h-12 w-full flex-1 rounded-full bg-white px-5 py-3 text-[15px] font-normal text-[#111111] outline-none placeholder:text-[#111111]/50 sm:h-11 sm:bg-transparent sm:px-4"
               />
               <button
                 type="submit"
