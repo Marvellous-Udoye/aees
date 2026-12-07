@@ -112,7 +112,7 @@ export function Solutions() {
             </Reveal>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="flex flex-col gap-3 sm:gap-4 lg:col-span-7">
             {solutions.map((solution, index) => {
               const isActive = active === index;
 
@@ -120,8 +120,10 @@ export function Solutions() {
                 <div
                   key={solution.title}
                   className={cn(
-                    "solution-row group/row relative border-t border-[#111]/15 last:border-b",
-                    isActive ? "bg-[#0B2546] text-white" : "text-[#111]",
+                    "solution-row group/row relative overflow-hidden rounded-[28px] border",
+                    isActive
+                      ? "border-transparent bg-[#0B2546] text-white"
+                      : "border-[#111]/12 bg-white/35 text-[#111] hover:border-[#111]/25",
                   )}
                 >
                   <h3>
@@ -135,7 +137,7 @@ export function Solutions() {
                     >
                       <span
                         className={cn(
-                          "font-mono text-[10.5px] tracking-[0.18em] transition-colors duration-300",
+                          "font-sans text-[11px] font-medium tracking-[0.18em] transition-colors duration-300",
                           isActive ? "text-[#F7941D]" : "text-[#111]/40",
                         )}
                       >
@@ -193,28 +195,13 @@ export function Solutions() {
                               key={item}
                               className="flex items-center gap-3 border-b border-white/10 py-2.5 text-[13px] font-normal leading-[1.4] text-white/70"
                             >
-                              <span className="font-mono text-[9.5px] tracking-[0.12em] text-[#F7941D]">
+                              <span className="font-sans text-[10px] font-medium tracking-[0.12em] text-[#F7941D]">
                                 {String(itemIndex + 1).padStart(2, "0")}
                               </span>
                               {item}
                             </li>
                           ))}
                         </ul>
-
-                        <Link
-                          href="/appointment"
-                          className="group/link mt-5 inline-flex items-center gap-2 text-[12.5px] font-medium text-[#F7941D]"
-                        >
-                          <span className="border-b border-[#F7941D]/35 pb-0.5 transition-colors duration-300 group-hover/link:border-[#F7941D]">
-                            Discuss {solution.title.toLowerCase()} with our team
-                          </span>
-                          <ArrowUpRight
-                            size={13}
-                            strokeWidth={1.9}
-                            aria-hidden="true"
-                            className="transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
-                          />
-                        </Link>
                       </div>
                     </div>
                   </div>

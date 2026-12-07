@@ -285,7 +285,6 @@ export function SecurityScene() {
           y="8"
           fill="rgba(255,255,255,0.6)"
           fontSize="10"
-          fontFamily="monospace"
           letterSpacing="2"
         >
           REC

@@ -74,7 +74,7 @@ export function About() {
               {values.map((value, index) => (
                 <Reveal key={value.title} delay={index * 60}>
                   <div className="group/value relative flex items-baseline gap-4 border-t border-[#111]/15 py-5 last:border-b sm:gap-6">
-                    <span className="font-mono text-[10.5px] tracking-[0.16em] text-[#111]/40 transition-colors duration-300 group-hover/value:text-[#F7941D]">
+                    <span className="font-sans text-[11px] font-medium tracking-[0.16em] text-[#111]/40 transition-colors duration-300 group-hover/value:text-[#F7941D]">
                       0{index + 1}
                     </span>
                     <div className="flex flex-1 flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between">

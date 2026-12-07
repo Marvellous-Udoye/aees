@@ -49,7 +49,7 @@ export function ParallaxPortrait() {
     <div
       ref={frameRef}
       id="founder"
-      className="relative aspect-[4/5] scroll-mt-28 overflow-hidden bg-[#0B2546]"
+      className="relative aspect-[4/5] scroll-mt-28 overflow-hidden rounded-[28px] bg-[#0B2546]"
     >
       <Image
         src="/images/aees/founder.webp"
@@ -65,11 +65,11 @@ export function ParallaxPortrait() {
         aria-hidden="true"
       />
 
-      <span className="absolute left-4 top-4 border-l border-t border-white/35 pl-2 pt-2 font-mono text-[9.5px] uppercase tracking-[0.2em] text-white/65">
+      <span className="absolute left-4 top-4 border-l border-t border-white/35 pl-2 pt-2 font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-white/65">
         Est. 2026
       </span>
 
-      <span className="absolute right-4 top-4 rounded-full border border-white/25 bg-black/25 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.18em] text-white/75 backdrop-blur-sm">
+      <span className="absolute right-4 top-4 rounded-full border border-white/25 bg-black/25 px-2.5 py-1 font-sans text-[10px] font-medium uppercase tracking-[0.18em] text-white/75 backdrop-blur-sm">
         Founder
       </span>
 

@@ -110,7 +110,7 @@ function ServiceCard({
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       className={cn(
-        "service-card group relative isolate flex h-full min-h-[430px] flex-col overflow-hidden border border-white/15 bg-[#0B2546] p-6 text-white sm:p-8 lg:min-h-[470px]",
+        "service-card group relative isolate flex h-full min-h-[430px] flex-col overflow-hidden rounded-[28px] border border-white/15 bg-[#0B2546] p-6 text-white sm:p-8 lg:min-h-[470px]",
         service.variant === "featured" && "lg:min-h-[520px]",
       )}
     >
@@ -147,7 +147,7 @@ function ServiceCard({
       </span>
 
       <div className="relative z-10 flex items-center justify-between">
-        <span className="font-mono text-[10.5px] tracking-[0.22em] text-white/50">
+        <span className="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-white/45">
           {service.index} / 05
         </span>
         <span className="h-1.5 w-1.5 rounded-full bg-[#F7941D]" />
@@ -167,7 +167,7 @@ function ServiceCard({
         <p className="mt-3 max-w-[42ch] text-[13.5px] font-normal leading-[1.65] text-white/65">
           {service.body}
         </p>
-        <p className="mt-5 border-t border-white/15 pt-4 font-mono text-[9.5px] uppercase leading-[1.7] tracking-[0.16em] text-white/40">
+        <p className="mt-5 border-t border-white/15 pt-4 font-sans text-[12.5px] font-normal leading-[1.65] tracking-[0.005em] text-white/50">
           {service.meta}
         </p>
       </div>
@@ -184,7 +184,7 @@ function StackRow({
 }) {
   return (
     <div className={cn("lg:sticky lg:top-[9vh]", className)}>
-      <div className="grid gap-3 lg:grid-cols-12">{children}</div>
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-12">{children}</div>
     </div>
   );
 }
@@ -218,7 +218,7 @@ export function Services() {
           }
         />
 
-        <div className="mt-10 flex flex-col gap-3 lg:mt-14 lg:gap-0 lg:pb-[18vh]">
+        <div className="mt-10 flex flex-col gap-4 lg:mt-14 lg:gap-0">
           <StackRow className="lg:z-10">
             {services.slice(0, 2).map((service, index) => (
               <Reveal

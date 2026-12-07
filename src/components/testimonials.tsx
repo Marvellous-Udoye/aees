@@ -53,7 +53,7 @@ export function Testimonials() {
       </p>
 
       <div key={index} className="mt-8 flex w-full flex-col items-center sm:mt-10">
-        <blockquote className="mx-auto max-w-[1040px] text-[28px] font-normal leading-[1.25] tracking-[-0.03em] text-[#111111] sm:text-[36px] md:text-[44px] lg:text-[54px]">
+        <blockquote className="mx-auto max-w-[1040px] font-sans text-[28px] font-medium leading-[1.25] tracking-[-0.03em] text-[#111111] sm:text-[36px] md:text-[44px] lg:text-[54px]">
           {active.quote.split(" ").map((word, wordIndex) => (
             <span key={`${word}-${wordIndex}`}>
               <span
