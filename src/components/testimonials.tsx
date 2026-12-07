@@ -1,0 +1,125 @@
+"use client";
+
+import { useState, type CSSProperties } from "react";
+import Image from "next/image";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+
+const testimonials = [
+  {
+    name: "John Doe",
+    title: "CEO, Tech Innovations",
+    image:
+      "https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80",
+    quote:
+      "“They brought clarity to complex problems, breaking down barriers and delivering innovative solutions.”",
+  },
+  {
+    name: "David Smith",
+    title: "Founder, Nexus Dynamics",
+    image:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80",
+    quote:
+      "“Their team was an absolute game-changer for our workflow. We scaled faster and with much more confidence.”",
+  },
+  {
+    name: "Marcus Chen",
+    title: "VP of Engineering, GlobalCorp",
+    image:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80",
+    quote:
+      "“A truly collaborative process from start to finish. The results completely exceeded our initial expectations.”",
+  },
+];
+
+export function Testimonials() {
+  const [index, setIndex] = useState(0);
+  const active = testimonials[index];
+
+  const previous = () =>
+    setIndex((current) =>
+      current === 0 ? testimonials.length - 1 : current - 1,
+    );
+
+  const next = () =>
+    setIndex((current) => (current + 1) % testimonials.length);
+
+  return (
+    <section
+      id="testimonials"
+      className="testimonials flex min-h-[100svh] flex-col items-center justify-center bg-[#EBEFE5] px-5 py-24 text-center sm:px-8"
+    >
+      <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#4a4a45]">
+        • Testimonials
+      </p>
+
+      <div key={index} className="mt-8 flex w-full flex-col items-center sm:mt-10">
+        <blockquote className="mx-auto max-w-[1040px] text-[28px] font-normal leading-[1.25] tracking-[-0.03em] text-[#111111] sm:text-[36px] md:text-[44px] lg:text-[54px]">
+          {active.quote.split(" ").map((word, wordIndex) => (
+            <span key={`${word}-${wordIndex}`}>
+              <span
+                className="testimonial-word"
+                style={{ "--i": wordIndex } as CSSProperties}
+              >
+                {word}
+              </span>{" "}
+            </span>
+          ))}
+        </blockquote>
+
+        <div
+          className="testimonial-fade mt-10 flex items-center gap-4 sm:mt-12"
+          style={{ "--fd": "0.4s" } as CSSProperties}
+        >
+          <Image
+            src={active.image}
+            alt={`Portrait of ${active.name}`}
+            width={112}
+            height={112}
+            unoptimized
+            className="h-12 w-12 rounded-full object-cover sm:h-14 sm:w-14"
+          />
+          <div className="text-left">
+            <p className="text-[17px] font-semibold leading-tight text-[#111111] sm:text-[18px]">
+              {active.name}
+            </p>
+            <p className="mt-1 text-[13px] font-normal leading-tight text-[#111111]/50">
+              {active.title}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div
+        className="testimonial-fade mt-8 flex items-center justify-center gap-3"
+        style={{ "--fd": "0.5s" } as CSSProperties}
+      >
+        <button
+          type="button"
+          onClick={previous}
+          aria-label="Previous testimonial"
+          className="group flex h-14 w-14 items-center justify-center rounded-2xl bg-[#181A15] transition-[background-color,box-shadow] duration-300 hover:bg-black hover:shadow-[0_10px_26px_-10px_rgba(0,0,0,0.55)]"
+        >
+          <ArrowLeft
+            size={20}
+            strokeWidth={1.5}
+            aria-hidden="true"
+            className="text-[#A5E038] transition-transform duration-300 group-hover:-translate-x-1"
+          />
+        </button>
+        <button
+          type="button"
+          onClick={next}
+          aria-label="Next testimonial"
+          className="group flex h-14 w-14 items-center justify-center rounded-2xl bg-[#181A15] transition-[background-color,box-shadow] duration-300 hover:bg-black hover:shadow-[0_10px_26px_-10px_rgba(0,0,0,0.55)]"
+        >
+          <ArrowRight
+            size={20}
+            strokeWidth={1.5}
+            aria-hidden="true"
+            className="text-[#A5E038] transition-transform duration-300 group-hover:translate-x-1"
+          />
+        </button>
+      </div>
+    </section>
+  );
+}
