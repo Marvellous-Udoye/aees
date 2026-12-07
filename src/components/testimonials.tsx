@@ -6,28 +6,28 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const testimonials = [
   {
-    name: "John Doe",
-    title: "CEO, Tech Innovations",
+    name: "Tunde Bakare",
+    title: "Homeowner, Lekki",
     image:
       "https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80",
     quote:
-      "“They brought clarity to complex problems, breaking down barriers and delivering innovative solutions.”",
+      "“AEES rewired our home and set up the inverter system — we haven’t noticed a single outage since.”",
   },
   {
-    name: "David Smith",
-    title: "Founder, Nexus Dynamics",
+    name: "David Adeyemi",
+    title: "Operations Manager, Victoria Island",
     image:
       "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80",
     quote:
-      "“Their team was an absolute game-changer for our workflow. We scaled faster and with much more confidence.”",
+      "“Their team handled our office CCTV, access control, and solar backup in one visit. Clean work, clear communication.”",
   },
   {
-    name: "Marcus Chen",
-    title: "VP of Engineering, GlobalCorp",
+    name: "Emeka Nwosu",
+    title: "Facility Manager, Abuja",
     image:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80",
     quote:
-      "“A truly collaborative process from start to finish. The results completely exceeded our initial expectations.”",
+      "“From the first site visit to the final handover, everything was planned. Our building is smarter and cheaper to run.”",
   },
 ];
 
@@ -46,7 +46,7 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="testimonials flex min-h-[100svh] flex-col items-center justify-center bg-[#EBEFE5] px-5 py-24 text-center sm:px-8"
+      className="testimonials flex flex-col items-center bg-[#EBEFE5] px-5 py-20 text-center sm:px-8 sm:py-24 lg:py-28"
     >
       <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#4a4a45]">
         • Testimonials

@@ -126,7 +126,7 @@
 }
 
 /* ------------------------------------------------------------------
-   Healcure hero
+   AEES site
 ------------------------------------------------------------------ */
 
 :root {
@@ -447,6 +447,80 @@ footer :focus-visible {
   outline-color: #181a15;
 }
 
+/* Content sections ------------------------------------------------ */
+
+.section-shell {
+  background:
+    radial-gradient(
+      55% 45% at 88% 0%,
+      rgba(247, 148, 29, 0.1) 0%,
+      rgba(247, 148, 29, 0) 70%
+    ),
+    radial-gradient(
+      45% 45% at 0% 100%,
+      rgba(247, 148, 29, 0.05) 0%,
+      rgba(247, 148, 29, 0) 70%
+    ),
+    #050d0f;
+}
+
+.section-shell-alt {
+  background:
+    radial-gradient(
+      55% 45% at 12% 0%,
+      rgba(247, 148, 29, 0.08) 0%,
+      rgba(247, 148, 29, 0) 70%
+    ),
+    #071116;
+}
+
+.section-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 76px 76px;
+  mask-image: radial-gradient(
+    ellipse 80% 75% at 50% 40%,
+    black 10%,
+    transparent 82%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 75% at 50% 40%,
+    black 10%,
+    transparent 82%
+  );
+  opacity: 0.5;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Scroll reveal --------------------------------------------------- */
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.9s var(--ease-out-soft),
+    transform 0.9s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 /* Reduced motion -------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -486,6 +560,12 @@ footer :focus-visible {
   .testimonial-fade {
     animation: none !important;
     opacity: 1;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   html {

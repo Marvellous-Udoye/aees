@@ -12,7 +12,7 @@ export function SubscribeCta() {
   const [subscribed, setSubscribed] = useState(false);
 
   return (
-    <div className="mx-auto w-full max-w-[1340px] px-5 pb-20 pt-6 sm:px-8 lg:px-11">
+    <div className="mx-auto w-full px-5 pb-16 pt-2 sm:px-8 sm:py-20 lg:px-11 lg:py-24 bg-[#EBEFE5]">
       <section
         id="subscribe"
         className="relative isolate flex h-[550px] w-full flex-col items-center justify-center overflow-hidden rounded-[30px] px-6 text-center sm:px-10"
@@ -20,7 +20,7 @@ export function SubscribeCta() {
         <video
           className="absolute inset-0 -z-20 h-full w-full object-cover"
           src={BACKGROUND_VIDEO}
-          poster="/images/healcure/subscribe-poster.webp"
+          poster="/images/aees/subscribe-poster.webp"
           autoPlay
           muted
           loop
@@ -35,7 +35,7 @@ export function SubscribeCta() {
 
         <h2 className="max-w-[720px] text-[30px] font-medium leading-[1.12] tracking-[-0.035em] text-white sm:text-[36px] md:text-[42px]">
           <WordReveal
-            lines={["Be the first to know", "about nearby homes."]}
+            lines={["Powering smarter spaces,", "one update at a time."]}
             start={0.2}
             step={0.06}
           />
@@ -46,10 +46,10 @@ export function SubscribeCta() {
           style={{ "--fd": "0.62s" } as CSSProperties}
         >
           <span className="sm:block">
-            Enjoy seamless moving experiences with trusted
+            Get practical solar, security, and automation insights
           </span>{" "}
           <span className="sm:block">
-            professionals by your side every step.
+            from the AEES team — straight to your inbox.
           </span>
         </p>
 

@@ -12,15 +12,30 @@ const instrumentSans = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Healcure — Healthcare for Good",
-    template: "%s | Healcure",
+    default: "AEES - Electrical, Solar, Security & Automation",
+    template: "%s | AEES",
   },
   description:
-    "Take charge of your well-being and explore the many advantages of modern healthcare through our trusted platform.",
+    "AEES designs and installs the systems that keep modern homes and businesses running — dependable power, clean solar energy, watchful security, and smart automation, delivered by one team you can call.",
+  keywords: [
+    "AEES",
+    "electrical installation",
+    "solar and inverter",
+    "CCTV and security",
+    "smart home automation",
+    "Nigeria",
+  ],
+  openGraph: {
+    title: "AEES - Electrical, Solar, Security & Automation",
+    description:
+      "Powering smarter spaces, from the wiring up. Electrical, solar, security, and automation delivered by one reliable team.",
+    siteName: "AEES",
+    type: "website",
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050d0f",
+  themeColor: "#060f1f",
 };
 
 export default function RootLayout({
@@ -29,11 +44,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
       <body
         className={`${instrumentSans.variable} bg-[#050d0f] font-sans text-white antialiased`}
       >
         {children}
+        <noscript>
+          <style>{`.reveal{opacity:1;transform:none}`}</style>
+        </noscript>
       </body>
     </html>
   );

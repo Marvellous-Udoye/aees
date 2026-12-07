@@ -1,20 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 
+import { Brand } from "@/components/brand";
 import { Container } from "@/components/container";
 
 const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Doctors", href: "#doctors" },
-  { label: "Blog", href: "#blog" },
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/#services" },
+  { label: "Solutions", href: "/#solutions" },
+  { label: "About", href: "/#about" },
+  { label: "Founder", href: "/#founder" },
 ];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
@@ -52,38 +56,43 @@ export function SiteHeader() {
           className="flex h-[76px] items-center justify-between lg:grid lg:h-[88px] lg:grid-cols-[1fr_auto_1fr]"
           aria-label="Primary"
         >
-          <a
-            href="#home"
-            className="fade justify-self-start text-[21px] font-semibold leading-none tracking-[-0.035em] text-white sm:text-[22px]"
+          <Link
+            href="/"
+            aria-label="AEES home"
+            className="fade justify-self-start"
             style={{ "--fd": "0.25s" } as CSSProperties}
           >
-            Healcure
-          </a>
+            <Brand className="text-white" wordClassName="text-[21px] sm:text-[22px]" />
+          </Link>
 
           <div
             className="fade hidden items-center gap-8 lg:flex"
             style={{ "--fd": "0.35s" } as CSSProperties}
           >
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="nav-link text-[14px] font-normal text-white/80 hover:text-white"
-                aria-current={link.label === "Home" ? "page" : undefined}
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = link.href === "/" && pathname === "/";
+
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="nav-link text-[14px] font-normal text-white/80 hover:text-white"
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
 
           <div
             className="fade hidden justify-self-end lg:flex"
             style={{ "--fd": "0.45s" } as CSSProperties}
           >
-            <a href="#appointment" className="hero-btn hero-btn-solid nav-cta">
-              Book An Appointment
+            <Link href="/appointment" className="hero-btn hero-btn-solid nav-cta">
+              Book an Appointment
               <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
-            </a>
+            </Link>
           </div>
 
           <button
@@ -112,9 +121,7 @@ export function SiteHeader() {
         aria-hidden={!open}
       >
         <Container className="flex h-[76px] shrink-0 items-center justify-between">
-          <span className="text-[21px] font-semibold leading-none tracking-[-0.035em] text-white">
-            Healcure
-          </span>
+          <Brand className="text-white" wordClassName="text-[21px]" />
           <button
             ref={closeRef}
             type="button"
@@ -142,7 +149,7 @@ export function SiteHeader() {
         <Container className="flex flex-1 flex-col justify-between pb-9 pt-8">
           <div className="flex flex-col">
             {navLinks.map((link, index) => (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 className="menu-item flex items-baseline justify-between border-b border-white/10 py-4 text-[30px] font-medium tracking-[-0.03em] text-white"
@@ -153,21 +160,21 @@ export function SiteHeader() {
                 <span className="text-[11px] font-normal tracking-[0.12em] text-white/35">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-              </a>
+              </Link>
             ))}
           </div>
 
           <div className="menu-item" style={{ "--i": navLinks.length } as CSSProperties}>
-            <a
-              href="#appointment"
+            <Link
+              href="/appointment"
               className="hero-btn hero-btn-solid w-full justify-between"
               onClick={() => setOpen(false)}
             >
-              Book An Appointment
+              Book an Appointment
               <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
-            </a>
+            </Link>
             <p className="mt-5 text-center text-[12px] font-normal text-white/45">
-              Compassionate care, every day of the year.
+              Powering smarter spaces.
             </p>
           </div>
         </Container>
