@@ -521,6 +521,312 @@ footer :focus-visible {
   transform: translate3d(0, 0, 0);
 }
 
+/* Light editorial sections ---------------------------------------- */
+
+.light-section {
+  position: relative;
+  background-color: #ebefe5;
+  color: #111111;
+}
+
+.light-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+.light-section :focus-visible {
+  outline-color: #111111;
+}
+
+/* Scroll-in clip for editorial headings */
+.reveal-clip {
+  clip-path: inset(0 0 102% 0);
+  transition: clip-path 1.15s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible .reveal-clip {
+  clip-path: inset(-8% 0 -8% 0);
+}
+
+/* Service cards --------------------------------------------------- */
+
+.service-card {
+  --px: 0;
+  --py: 0;
+  --mx: 50%;
+  --my: 30%;
+}
+
+.service-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  background: radial-gradient(
+    440px circle at var(--mx) var(--my),
+    rgba(247, 148, 29, 0.16),
+    transparent 64%
+  );
+}
+
+.service-card:hover::after {
+  opacity: 1;
+}
+
+.service-scene {
+  transform: translate3d(calc(var(--px) * 20px), calc(var(--py) * 14px), 0);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.card-dots {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.22) 1px,
+    transparent 1.3px
+  );
+  background-size: 24px 24px;
+  opacity: 0.55;
+  mask-image: radial-gradient(
+    ellipse 95% 90% at 74% 18%,
+    #000 4%,
+    transparent 74%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 95% 90% at 74% 18%,
+    #000 4%,
+    transparent 74%
+  );
+}
+
+/* Service scenes -------------------------------------------------- */
+
+.scene-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.scene-dash {
+  stroke-dasharray: 4 8;
+  animation: sceneDash 1.5s linear infinite;
+}
+
+@keyframes sceneDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.scene-flow {
+  stroke-dasharray: 26 240;
+  animation: sceneFlow 3.6s linear infinite;
+}
+
+@keyframes sceneFlow {
+  from {
+    stroke-dashoffset: 266;
+  }
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.scene-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: scenePulse 2.6s ease-in-out infinite;
+}
+
+@keyframes scenePulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
+}
+
+.scene-sun {
+  transform-box: view-box;
+  transform-origin: 330px 74px;
+  animation: sceneRotate 30s linear infinite;
+}
+
+.scene-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sceneRotate 28s linear infinite;
+}
+
+@keyframes sceneRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.scene-sweep {
+  transform-box: view-box;
+  transform-origin: 370px 81px;
+  animation: sceneSweep 5.2s ease-in-out infinite;
+}
+
+@keyframes sceneSweep {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(13deg);
+  }
+}
+
+.scene-blink {
+  animation: sceneBlink 1.8s steps(1) infinite;
+}
+
+@keyframes sceneBlink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0.12;
+  }
+}
+
+.scene-sheen {
+  animation: sceneSheen 4.2s ease-in-out infinite;
+}
+
+@keyframes sceneSheen {
+  0% {
+    transform: translateX(-60px) rotate(18deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(250px) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+.scene-needle {
+  transform-box: view-box;
+  transform-origin: 246px 168px;
+  animation: sceneNeedle 4.8s ease-in-out infinite;
+}
+
+@keyframes sceneNeedle {
+  0%,
+  100% {
+    transform: rotate(-36deg);
+  }
+  50% {
+    transform: rotate(38deg);
+  }
+}
+
+.scene-room {
+  animation: sceneRoom 6.4s ease-in-out infinite;
+}
+
+@keyframes sceneRoom {
+  0%,
+  22% {
+    fill: rgba(247, 148, 29, 0.26);
+  }
+  30%,
+  100% {
+    fill: rgba(255, 255, 255, 0.02);
+  }
+}
+
+.scene-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: sceneBar 3.6s ease-in-out infinite;
+}
+
+@keyframes sceneBar {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Solutions accordion --------------------------------------------- */
+
+.solution-row {
+  transition:
+    background-color 0.5s var(--ease-out-soft),
+    color 0.5s var(--ease-out-soft);
+}
+
+/* About ticker ---------------------------------------------------- */
+
+.marquee-mask {
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+}
+
+.marquee-track {
+  width: max-content;
+  animation: marquee 44s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ticker-word {
+  font-size: clamp(38px, 6.4vw, 92px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.ticker-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(17, 17, 17, 0.32);
+}
+
 /* Reduced motion -------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -566,6 +872,34 @@ footer :focus-visible {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .reveal-clip {
+    clip-path: none;
+  }
+
+  .service-scene {
+    transform: none;
+    transition: none;
+  }
+
+  .scene-dash,
+  .scene-flow,
+  .scene-pulse,
+  .scene-sun,
+  .scene-spin,
+  .scene-sweep,
+  .scene-blink,
+  .scene-sheen,
+  .scene-needle,
+  .scene-room,
+  .scene-bar {
+    animation: none !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
   }
 
   html {
